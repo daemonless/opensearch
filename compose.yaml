@@ -1,0 +1,82 @@
+name: opensearch
+
+x-daemonless:
+  title: "OpenSearch"
+  icon: ":simple-opensearch:"
+  category: "Databases"
+  description: "Open-source distributed search and analytics engine for log analytics, real-time application monitoring, and full-text search."
+  upstream_url: "https://github.com/opensearch-project/OpenSearch"
+  web_url: "https://opensearch.org"
+  freshports_url: "https://www.freshports.org/textproc/opensearch/"
+  user: "bsd"
+  mlock: false
+  appjail: true
+  community: "Discord:https://discord.gg/Kb9tkhecZT"
+
+  docs:
+    env:
+      PUID: "User ID for the application process"
+      PGID: "Group ID for the application process"
+      TZ: "Timezone for the container"
+      OPENSEARCH_JAVA_OPTS: "JVM options such as heap size (default: `-Xms512m -Xmx512m`)"
+      DISCOVERY_TYPE: "Discovery mode (`single-node` by default; leave empty to configure clustering in `opensearch.yml`)"
+      NETWORK_HOST: "Bind address for HTTP and transport (default: `0.0.0.0`; set empty to fall back to `opensearch.yml`)"
+      CLUSTER_NAME: "Optional cluster name override (`cluster.name`)"
+      NODE_NAME: "Optional node name override (`node.name`)"
+      DISABLE_SECURITY_PLUGIN: "Disable TLS and authentication (`true` when `OPENSEARCH_INITIAL_ADMIN_PASSWORD` is unset, `false` when set)"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: "Initial password for the built-in `admin` user; setting this enables the security plugin with demo TLS on first start"
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE: "Read `OPENSEARCH_INITIAL_ADMIN_PASSWORD` from this file instead (secrets)"
+      OPENSEARCH_EXTRA_OPTS: "Additional OpenSearch `-Ekey=value` startup flags"
+    volumes:
+      /config: "Configuration (`/config/etc`), index data (`/config/data`), and logs (`/config/logs`)"
+    ports:
+      9200: "REST API (HTTP, or HTTPS when security is enabled)"
+
+  notes: |
+    ## First run & Security
+
+    By default, the container starts in `single-node` mode with the security
+    plugin disabled so you can reach the REST API immediately over HTTP on port
+    9200. **Do not expose port 9200 to an untrusted network without enabling
+    authentication** (bind `127.0.0.1:9200:9200` or set
+    `OPENSEARCH_INITIAL_ADMIN_PASSWORD`).
+
+    To enable TLS and authentication, set `OPENSEARCH_INITIAL_ADMIN_PASSWORD`
+    (minimum 8 characters with uppercase, lowercase, a digit, and a symbol) or
+    provide it via `OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE`. On first start, the
+    container initializes the demo TLS configuration in `/config/etc` and serves
+    HTTPS on port 9200 for the `admin` user.
+
+    ## JVM Heap Sizing
+
+    The default JVM heap is `-Xms512m -Xmx512m`. Adjust `OPENSEARCH_JAVA_OPTS`
+    to match your workload (for example, `-Xms1g -Xmx1g` or half of available
+    RAM up to 31 GB).
+
+    ## Configuration & Jails
+
+    Configuration files are seeded into `/config/etc` once on first start
+    (`opensearch.yml`, `jvm.options`, `log4j2.properties`, and plugin configs)
+    and are not overwritten on image upgrades. Edit them directly under
+    `/config/etc` and restart the container to apply changes.
+
+    When running in a FreeBSD jail, `enforce_statfs=1` is recommended so
+    OpenSearch can accurately query available filesystem space.
+
+services:
+  opensearch:
+    image: ghcr.io/daemonless/opensearch:latest
+    container_name: opensearch
+    restart: unless-stopped
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+
+    volumes:
+      - /path/to/containers/opensearch:/config
+
+    ports:
+      - "9200:9200"

@@ -1,0 +1,20 @@
+#!/bin/sh
+# Daemonless standard healthcheck for opensearch
+
+URL="${HEALTHCHECK_URL:-http://127.0.0.1:9200/_cluster/health}"
+TIMEOUT="${HEALTHCHECK_TIMEOUT:-5}"
+
+if fetch -qo /dev/null -T "${TIMEOUT}" "${URL}" >/dev/null 2>&1; then
+    exit 0
+fi
+
+# When the security plugin is enabled, port 9200 requires authentication (HTTPS or HTTP 401).
+if [ "${DISABLE_SECURITY_PLUGIN:-}" = "false" ] \
+    || [ -n "${OPENSEARCH_INITIAL_ADMIN_PASSWORD:-}" ] \
+    || [ -n "${OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE:-}" ] \
+    || grep -qE '^[[:space:]]*plugins\.security\.ssl\.http\.enabled:[[:space:]]*true' /config/etc/opensearch.yml 2>/dev/null; then
+    nc -z -w "${TIMEOUT}" 127.0.0.1 9200 >/dev/null 2>&1
+    exit $?
+fi
+
+exit 1
