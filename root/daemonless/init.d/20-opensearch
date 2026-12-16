@@ -1,0 +1,37 @@
+#!/bin/sh
+# Runs as root before opensearch starts; a failure stops the container.
+set -e
+
+CONF_SRC="/usr/local/etc/opensearch"
+CONF_DIR="/config/etc"
+DATA_DIR="/config/data"
+LOGS_DIR="/config/logs"
+TMP_DIR="/config/tmp"
+
+mkdir -p "${CONF_DIR}" "${DATA_DIR}" "${LOGS_DIR}" "${TMP_DIR}"
+
+if [ ! -f "${CONF_DIR}/opensearch.yml" ]; then
+    echo "[opensearch-init] Seeding ${CONF_DIR} from ${CONF_SRC}..."
+    cp -a "${CONF_SRC}/." "${CONF_DIR}/"
+    # Point default data, log, and heap-dump paths inside the persistent /config volume.
+    sed -i '' \
+        -e "s|^path\.data:.*|path.data: ${DATA_DIR}|" \
+        -e "s|^path\.logs:.*|path.logs: ${LOGS_DIR}|" \
+        "${CONF_DIR}/opensearch.yml"
+    if [ -f "${CONF_DIR}/jvm.options" ]; then
+        sed -i '' \
+            -e "s|^-XX:HeapDumpPath=.*|-XX:HeapDumpPath=${TMP_DIR}|" \
+            "${CONF_DIR}/jvm.options"
+    fi
+fi
+
+if [ "$(id -u)" -eq 0 ]; then
+    chown bsd:bsd /config
+    chown -R bsd:bsd "${CONF_DIR}" "${LOGS_DIR}" "${TMP_DIR}"
+
+    # Avoid expensive recursive chown on large indices unless UID/GID changed.
+    TARGET_UID_GID="$(id -u bsd):$(id -g bsd)"
+    if [ "$(stat -f '%u:%g' "${DATA_DIR}")" != "${TARGET_UID_GID}" ]; then
+        chown -R bsd:bsd "${DATA_DIR}"
+    fi
+fi

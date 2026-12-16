@@ -1,0 +1,26 @@
+# dbuild configuration file
+# Place in .daemonless/config.yaml or .dbuild.yaml (higher priority)
+#
+# Full reference: https://github.com/daemonless/dbuild
+
+build:
+  architectures:
+    - amd64
+    - aarch64
+  variants:
+    - tag: pkg
+      containerfile: Containerfile.pkg
+      tag_desc: "Installed from the FreeBSD quarterly package repository."
+    - tag: pkg-latest
+      containerfile: Containerfile.pkg
+      aliases: ["latest"]
+      default: true
+      args:
+        BASE_VERSION: "15.1-latest"
+      tag_desc: "Installed from the FreeBSD latest package repository."
+
+cit:
+  mode: health
+  port: 9200
+  health: /_cluster/health
+  ready: "started"

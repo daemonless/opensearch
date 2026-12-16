@@ -1,0 +1,92 @@
+#!/bin/sh
+# Start opensearch; /init has already dropped to the run user.
+set -e
+
+export HOME=/config
+export OPENSEARCH_PATH_CONF=/config/etc
+export OPENSEARCH_TMPDIR=/config/tmp
+export OPENSEARCH_JAVA_OPTS="${OPENSEARCH_JAVA_OPTS:--Xms512m -Xmx512m}"
+
+if [ -z "${JAVA_HOME:-}" ]; then
+    for jdk in /usr/local/openjdk25 /usr/local/openjdk21 /usr/local/openjdk*; do
+        if [ -x "${jdk}/bin/java" ]; then
+            export JAVA_HOME="${jdk}"
+            break
+        fi
+    done
+fi
+
+# Read initial admin password from file if provided; fail closed if unreadable or empty.
+if [ -n "${OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE:-}" ]; then
+    if [ ! -r "${OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE}" ]; then
+        echo "[opensearch] ERROR: OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE is not readable: ${OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE}" >&2
+        exit 1
+    fi
+    OPENSEARCH_INITIAL_ADMIN_PASSWORD="$(cat "${OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE}")"
+    if [ -z "${OPENSEARCH_INITIAL_ADMIN_PASSWORD}" ]; then
+        echo "[opensearch] ERROR: OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE is empty: ${OPENSEARCH_INITIAL_ADMIN_PASSWORD_FILE}" >&2
+        exit 1
+    fi
+    export OPENSEARCH_INITIAL_ADMIN_PASSWORD
+fi
+
+CONF_FILE="${OPENSEARCH_PATH_CONF}/opensearch.yml"
+
+# Decide whether the security plugin is disabled.
+if [ -z "${DISABLE_SECURITY_PLUGIN:-}" ]; then
+    if [ -n "${OPENSEARCH_INITIAL_ADMIN_PASSWORD:-}" ] || grep -qE '^[[:space:]]*plugins\.security\.ssl\.http\.enabled:[[:space:]]*true' "${CONF_FILE}" 2>/dev/null; then
+        DISABLE_SECURITY_PLUGIN="false"
+    else
+        DISABLE_SECURITY_PLUGIN="true"
+        echo "[opensearch] WARNING: OPENSEARCH_INITIAL_ADMIN_PASSWORD is not set; starting with security plugin disabled"
+    fi
+fi
+
+# Initialize demo TLS certs on first start when security is enabled and TLS is not yet configured.
+if [ "${DISABLE_SECURITY_PLUGIN}" = "false" ] && ! grep -qE '^[[:space:]]*plugins\.security\.ssl\.http\.enabled:' "${CONF_FILE}" 2>/dev/null; then
+    if [ -z "${OPENSEARCH_INITIAL_ADMIN_PASSWORD:-}" ]; then
+        echo "[opensearch] ERROR: Security plugin is enabled without TLS config in ${CONF_FILE}; set OPENSEARCH_INITIAL_ADMIN_PASSWORD or configure TLS manually" >&2
+        exit 1
+    fi
+    DEMO_SCRIPT="/usr/local/lib/opensearch/plugins/opensearch-security/tools/install_demo_configuration.sh"
+    if [ ! -x "${DEMO_SCRIPT}" ]; then
+        echo "[opensearch] ERROR: Demo security installer not found: ${DEMO_SCRIPT}" >&2
+        exit 1
+    fi
+    echo "[opensearch] Initializing demo security configuration in ${OPENSEARCH_PATH_CONF}..."
+    "${DEMO_SCRIPT}" -y -i -s
+fi
+
+set --
+
+if [ "${DISABLE_SECURITY_PLUGIN}" = "true" ]; then
+    set -- "$@" -Eplugins.security.disabled=true
+fi
+
+# Bind to 0.0.0.0 unless NETWORK_HOST is cleared or network.host is set in opensearch.yml.
+if [ -n "${NETWORK_HOST:-}" ]; then
+    set -- "$@" "-Enetwork.host=${NETWORK_HOST}"
+elif [ "${NETWORK_HOST+x}" != "x" ] && ! grep -qE '^[[:space:]]*network\.host:' "${CONF_FILE}" 2>/dev/null; then
+    set -- "$@" -Enetwork.host=0.0.0.0
+fi
+
+# Default to single-node discovery unless configured in opensearch.yml or cleared.
+if [ -n "${DISCOVERY_TYPE:-}" ]; then
+    set -- "$@" "-Ediscovery.type=${DISCOVERY_TYPE}"
+elif [ "${DISCOVERY_TYPE+x}" != "x" ] && ! grep -qE '^[[:space:]]*(discovery\.type|cluster\.initial_cluster_manager_nodes):' "${CONF_FILE}" 2>/dev/null; then
+    set -- "$@" -Ediscovery.type=single-node
+fi
+
+if [ -n "${CLUSTER_NAME:-}" ]; then
+    set -- "$@" "-Ecluster.name=${CLUSTER_NAME}"
+fi
+
+if [ -n "${NODE_NAME:-}" ]; then
+    set -- "$@" "-Enode.name=${NODE_NAME}"
+fi
+
+echo "[INFO] Starting OpenSearch (JAVA_HOME=${JAVA_HOME:-auto}, OPENSEARCH_JAVA_OPTS=${OPENSEARCH_JAVA_OPTS})..."
+
+set -f
+# shellcheck disable=SC2086
+exec /usr/local/lib/opensearch/bin/opensearch "$@" ${OPENSEARCH_EXTRA_OPTS:-}
