@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-16T10:43:01Z",
+  "generated": "2026-12-19T11:32:20Z",
   "image": "opensearch",
   "tags": {
     "pkg-aarch64": {
       "app_version": "3.8.0_1",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:38:32Z",
+      "generated": "2026-12-19T11:28:59Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3026,9 +3026,9 @@
       }
     },
     "pkg-latest-aarch64": {
-      "app_version": "3.8.0_1",
+      "app_version": "3.10.1",
       "arch": "aarch64",
-      "generated": "2026-12-16T10:38:38Z",
+      "generated": "2026-12-19T11:29:06Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3296,7 +3296,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -3460,7 +3460,7 @@
               "APACHE20"
             ],
             "name": "lerc",
-            "version": "4.3.0"
+            "version": "4.3.1"
           },
           {
             "licenses": [
@@ -3622,7 +3622,7 @@
               "APACHE20"
             ],
             "name": "opensearch",
-            "version": "3.8.0_1"
+            "version": "3.10.1"
           },
           {
             "licenses": [
@@ -3658,7 +3658,7 @@
               "APACHE20"
             ],
             "name": "py312-packaging",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "licenses": [
@@ -3701,7 +3701,7 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
@@ -3739,7 +3739,7 @@
           {
             "name": "at.yawk.lz4:lz4-java",
             "purl": "",
-            "version": "1.11.1"
+            "version": "1.12.1"
           },
           {
             "name": "com.alibaba:druid",
@@ -3824,47 +3824,42 @@
           {
             "name": "com.fasterxml.jackson.core:jackson-annotations",
             "purl": "",
-            "version": "2.21"
+            "version": "2.22"
           },
           {
             "name": "com.fasterxml.jackson.core:jackson-core",
             "purl": "",
-            "version": "2.21.4"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.jackson.core:jackson-databind",
             "purl": "",
-            "version": "2.21.4"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.jackson.dataformat:jackson-dataformat-cbor",
             "purl": "",
-            "version": "2.22.1"
-          },
-          {
-            "name": "com.fasterxml.jackson.dataformat:jackson-dataformat-smile",
-            "purl": "",
-            "version": "2.22.1"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
             "purl": "",
-            "version": "2.22.1"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
             "purl": "",
-            "version": "2.21.4"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.jackson.module:jackson-module-paranamer",
             "purl": "",
-            "version": "2.22.1"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.jackson.module:jackson-module-scala",
             "purl": "",
-            "version": "2.22.1"
+            "version": "2.22.4"
           },
           {
             "name": "com.fasterxml.woodstox:woodstox-core",
@@ -3907,6 +3902,21 @@
             "version": "0.15.1"
           },
           {
+            "name": "com.google.auth:google-auth-library-credentials",
+            "purl": "",
+            "version": "1.23.0"
+          },
+          {
+            "name": "com.google.auth:google-auth-library-oauth2-http",
+            "purl": "",
+            "version": "1.23.0"
+          },
+          {
+            "name": "com.google.auto.value:auto-value-annotations",
+            "purl": "",
+            "version": "1.10.4"
+          },
+          {
             "name": "com.google.code.findbugs:jsr305",
             "purl": "",
             "version": "3.0.2"
@@ -3924,12 +3934,12 @@
           {
             "name": "com.google.googlejavaformat:google-java-format",
             "purl": "",
-            "version": "1.35.0"
+            "version": "1.37.0"
           },
           {
             "name": "com.google.guava:failureaccess",
             "purl": "",
-            "version": "1.0.2"
+            "version": "1.0.1"
           },
           {
             "name": "com.google.guava:guava",
@@ -3940,6 +3950,21 @@
             "name": "com.google.guava:listenablefuture",
             "purl": "",
             "version": "9999.0-empty-to-avoid-conflict-with-guava"
+          },
+          {
+            "name": "com.google.http-client:google-http-client",
+            "purl": "",
+            "version": "1.43.3"
+          },
+          {
+            "name": "com.google.http-client:google-http-client-gson",
+            "purl": "",
+            "version": "1.43.3"
+          },
+          {
+            "name": "com.google.j2objc:j2objc-annotations",
+            "purl": "",
+            "version": "2.8"
           },
           {
             "name": "com.google.protobuf:protobuf-java",
@@ -4002,9 +4027,14 @@
             "version": "1.16.3"
           },
           {
-            "name": "com.nb6868.onex:common",
+            "name": "com.mx.path-core:common",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
+          },
+          {
+            "name": "com.netflix.concurrency-limits:concurrency-limits-core",
+            "purl": "",
+            "version": "0.4.0"
           },
           {
             "name": "com.networknt:json-schema-validator",
@@ -4014,7 +4044,7 @@
           {
             "name": "com.nimbusds:nimbus-jose-jwt",
             "purl": "",
-            "version": "10.9.1"
+            "version": "10.10"
           },
           {
             "name": "com.nulab-inc:zxcvbn",
@@ -4024,7 +4054,7 @@
           {
             "name": "com.o19s:RankyMcRankFace",
             "purl": "",
-            "version": "0.3.0"
+            "version": "0.4.0"
           },
           {
             "name": "com.onelogin:java-saml",
@@ -4189,7 +4219,7 @@
           {
             "name": "io.dropwizard.metrics:metrics-core",
             "purl": "",
-            "version": "4.2.39"
+            "version": "4.2.40"
           },
           {
             "name": "io.dropwizard.metrics:metrics-json",
@@ -4209,7 +4239,7 @@
           {
             "name": "io.github.vishwakarma:zjsonpatch",
             "purl": "",
-            "version": "0.6.2"
+            "version": "0.6.4"
           },
           {
             "name": "io.grpc:grpc-api",
@@ -4284,97 +4314,107 @@
           {
             "name": "io.netty:netty-buffer",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-codec",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-codec-base",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-classes-quic",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-compression",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-http",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-codec-http2",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-codec-http3",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-marshalling",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-native-quic",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-protobuf",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-codec-socks",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-common",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-handler",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-handler-proxy",
             "purl": "",
-            "version": "4.2.16.Final"
+            "version": "4.2.20.Final"
           },
           {
             "name": "io.netty:netty-resolver",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-transport",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
           },
           {
             "name": "io.netty:netty-transport-classes-epoll",
             "purl": "",
-            "version": "4.1.124.Final"
+            "version": "4.1.137.Final"
           },
           {
             "name": "io.netty:netty-transport-native-unix-common",
             "purl": "",
-            "version": "4.1.133.Final"
+            "version": "4.1.138.Final"
+          },
+          {
+            "name": "io.opencensus:opencensus-api",
+            "purl": "",
+            "version": "0.31.1"
+          },
+          {
+            "name": "io.opencensus:opencensus-contrib-http-util",
+            "purl": "",
+            "version": "0.31.1"
           },
           {
             "name": "io.perfmark:perfmark-api",
@@ -4384,7 +4424,7 @@
           {
             "name": "io.projectreactor:reactor-core",
             "purl": "",
-            "version": "3.8.6"
+            "version": "3.8.9"
           },
           {
             "name": "io.protostuff:protostuff-api",
@@ -4409,27 +4449,27 @@
           {
             "name": "io.swagger.core.v3:swagger-core",
             "purl": "",
-            "version": "2.2.52"
+            "version": "2.2.55"
           },
           {
             "name": "io.swagger.core.v3:swagger-models",
             "purl": "",
-            "version": "2.2.52"
+            "version": "2.2.55"
           },
           {
             "name": "io.swagger.parser.v3:swagger-parser",
             "purl": "",
-            "version": "2.1.45"
+            "version": "2.1.48"
           },
           {
             "name": "io.swagger.parser.v3:swagger-parser-core",
             "purl": "",
-            "version": "2.1.45"
+            "version": "2.1.48"
           },
           {
             "name": "io.swagger.parser.v3:swagger-parser-v3",
             "purl": "",
-            "version": "2.1.45"
+            "version": "2.1.48"
           },
           {
             "name": "io.vavr:vavr",
@@ -4484,7 +4524,7 @@
           {
             "name": "net.bytebuddy:byte-buddy",
             "purl": "",
-            "version": "1.18.8"
+            "version": "1.18.14"
           },
           {
             "name": "net.bytebuddy:byte-buddy-agent",
@@ -4639,27 +4679,27 @@
           {
             "name": "org.apache.httpcomponents.client5:httpclient5",
             "purl": "",
-            "version": "5.6.1"
+            "version": "5.6.5"
           },
           {
             "name": "org.apache.httpcomponents.client5:httpclient5-cache",
             "purl": "",
-            "version": "5.6.1"
+            "version": "5.6.5"
           },
           {
             "name": "org.apache.httpcomponents.core5:httpcore5",
             "purl": "",
-            "version": "5.4"
+            "version": "5.4.3"
           },
           {
             "name": "org.apache.httpcomponents.core5:httpcore5-h2",
             "purl": "",
-            "version": "5.4"
+            "version": "5.4.3"
           },
           {
             "name": "org.apache.httpcomponents.core5:httpcore5-reactive",
             "purl": "",
-            "version": "5.4"
+            "version": "5.4.4"
           },
           {
             "name": "org.apache.httpcomponents:httpasyncclient",
@@ -4684,97 +4724,97 @@
           {
             "name": "org.apache.logging.log4j:log4j-api",
             "purl": "",
-            "version": "2.25.4"
+            "version": "2.25.5"
           },
           {
             "name": "org.apache.logging.log4j:log4j-core",
             "purl": "",
-            "version": "2.25.4"
+            "version": "2.25.5"
           },
           {
             "name": "org.apache.logging.log4j:log4j-jul",
             "purl": "",
-            "version": "2.25.4"
+            "version": "2.25.5"
           },
           {
             "name": "org.apache.logging.log4j:log4j-slf4j-impl",
             "purl": "",
-            "version": "2.25.4"
+            "version": "2.25.5"
           },
           {
             "name": "org.apache.lucene:lucene-analysis-common",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-backward-codecs",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-core",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-expressions",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-grouping",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-highlighter",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-join",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-memory",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-misc",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-queries",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-queryparser",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-sandbox",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-spatial-extras",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-spatial3d",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.lucene:lucene-suggest",
             "purl": "",
-            "version": "10.5.0"
+            "version": "10.6.0"
           },
           {
             "name": "org.apache.santuario:xmlsec",
@@ -4804,7 +4844,7 @@
           {
             "name": "org.apache.ws.xmlschema:xmlschema-core",
             "purl": "",
-            "version": "2.3.2"
+            "version": "2.3.3"
           },
           {
             "name": "org.apiguardian:apiguardian-api",
@@ -4819,22 +4859,22 @@
           {
             "name": "org.bouncycastle:bcpg-fips",
             "purl": "",
-            "version": "2.1.11"
+            "version": "2.1.14"
           },
           {
             "name": "org.bouncycastle:bcpkix-fips",
             "purl": "",
-            "version": "2.1.9"
+            "version": "2.1.13"
           },
           {
             "name": "org.bouncycastle:bctls-fips",
             "purl": "",
-            "version": "2.1.20"
+            "version": "2.1.25"
           },
           {
             "name": "org.bouncycastle:bcutil-fips",
             "purl": "",
-            "version": "2.1.4"
+            "version": "2.1.8"
           },
           {
             "name": "org.checkerframework:checker-qual",
@@ -4854,7 +4894,7 @@
           {
             "name": "org.codehaus.woodstox:stax2-api",
             "purl": "",
-            "version": "4.3.0"
+            "version": "4.3.2"
           },
           {
             "name": "org.conscrypt:conscrypt-openjdk-uber",
@@ -4905,51 +4945,6 @@
             "name": "org.eclipse.angus:smtp",
             "purl": "",
             "version": "2.0.4"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-client",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-continuation",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-io",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-plus",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-proxy",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-security",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-servlet",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-servlets",
-            "purl": "",
-            "version": "9.4.58.v20250814"
-          },
-          {
-            "name": "org.eclipse.jetty:jetty-util",
-            "purl": "",
-            "version": "9.4.58.v20250814"
           },
           {
             "name": "org.eclipse.parsson:parsson",
@@ -5020,6 +5015,11 @@
             "name": "org.jctools:jctools-core",
             "purl": "",
             "version": "4.0.5"
+          },
+          {
+            "name": "org.jctools:jctools-core-jdk11",
+            "purl": "",
+            "version": "4.0.7"
           },
           {
             "name": "org.jetbrains.kotlin:kotlin-reflect",
@@ -5134,7 +5134,12 @@
           {
             "name": "org.jsoup:jsoup",
             "purl": "",
-            "version": "1.15.3"
+            "version": "1.23.2"
+          },
+          {
+            "name": "org.jspecify:jspecify",
+            "purl": "",
+            "version": "1.0.1"
           },
           {
             "name": "org.ldaptive:ldaptive",
@@ -5239,292 +5244,292 @@
           {
             "name": "org.opensearch.alerting:alerting-spi",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch.client:opensearch-java",
             "purl": "",
-            "version": "3.9.0"
+            "version": "3.10.0"
           },
           {
             "name": "org.opensearch.client:opensearch-rest-client",
             "purl": "",
-            "version": "3.8.0"
-          },
-          {
-            "name": "org.opensearch.client:opensearch-rest-high-level-client",
-            "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:aggs-matrix-stats-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:analysis-common",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:autotagging-commons-spi",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:cache-common",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
+          },
+          {
+            "name": "org.opensearch.plugin:concurrency-limit",
+            "purl": "",
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:geo",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:ingest-common",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:ingest-geoip",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:ingest-user-agent",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:lang-expression",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:lang-mustache-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:lang-painless",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:mapper-extras-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:opensearch-dashboards",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:opensearch-scripting-painless-spi",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:parent-join-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:percolator-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:rank-eval-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:reindex-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:repository-url",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:rule-framework",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:search-pipeline-common",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:store-subdirectory",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:systemd",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:transport-grpc",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:transport-grpc-spi",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch.plugin:transport-netty4-client",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:common-utils",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.0.0"
           },
           {
             "name": "org.opensearch:fips-demo-installer-cli",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:geospatial-client",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:heap-prof-cli",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:java-version-checker",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:keystore-cli",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-agent-bootstrap",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-agent-policy",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-arrow-spi",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-cli",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-common",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-compress",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-concurrent-queue",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-core",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-dissect",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-geo",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-geospatial",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:opensearch-grok",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-job-scheduler",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:opensearch-job-scheduler-spi",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:opensearch-launchers",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-ml-client",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.0.0"
           },
           {
             "name": "org.opensearch:opensearch-ml-common",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.0.0"
           },
           {
             "name": "org.opensearch:opensearch-ml-spi",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:opensearch-netty4",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-plugin-classloader",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-plugin-cli",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-remote-metadata-sdk",
@@ -5549,42 +5554,42 @@
           {
             "name": "org.opensearch:opensearch-search-relevance",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:opensearch-secure-sm",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-security-spi",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.0.0"
           },
           {
             "name": "org.opensearch:opensearch-ssl-config",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-task-commons",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-telemetry",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:opensearch-ubi",
             "purl": "",
-            "version": "3.8.0.0"
+            "version": "3.10.1.0"
           },
           {
             "name": "org.opensearch:opensearch-x-content",
             "purl": "",
-            "version": "3.8.0"
+            "version": "3.10.1"
           },
           {
             "name": "org.opensearch:performance-analyzer-commons",
@@ -5594,32 +5599,32 @@
           {
             "name": "org.opensearch:protobufs",
             "purl": "",
-            "version": "1.6.0"
+            "version": "1.7.0"
           },
           {
             "name": "org.ow2.asm:asm",
             "purl": "",
-            "version": "9.10.1"
+            "version": "9.11.1"
           },
           {
             "name": "org.ow2.asm:asm-analysis",
             "purl": "",
-            "version": "9.10.1"
+            "version": "9.11.1"
           },
           {
             "name": "org.ow2.asm:asm-commons",
             "purl": "",
-            "version": "9.10.1"
+            "version": "9.11.1"
           },
           {
             "name": "org.ow2.asm:asm-tree",
             "purl": "",
-            "version": "9.10.1"
+            "version": "9.11.1"
           },
           {
             "name": "org.ow2.asm:asm-util",
             "purl": "",
-            "version": "9.10.1"
+            "version": "9.11.1"
           },
           {
             "name": "org.owasp.encoder:encoder",
@@ -5659,7 +5664,7 @@
           {
             "name": "org.snakeyaml:snakeyaml-engine",
             "purl": "",
-            "version": "3.0.1"
+            "version": "3.1.1"
           },
           {
             "name": "org.spark-project.spark:unused",
@@ -5754,47 +5759,52 @@
           {
             "name": "org.xerial.snappy:snappy-java",
             "purl": "",
-            "version": "1.1.10.8"
+            "version": "1.1.10.12"
           },
           {
             "name": "org.yaml:snakeyaml",
             "purl": "",
-            "version": "2.6"
+            "version": "2.2"
           },
           {
             "name": "software.amazon.awssdk:annotations",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:apache-client",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
+          },
+          {
+            "name": "software.amazon.awssdk:apache5-client",
+            "purl": "",
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:arns",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:auth",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:aws-core",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:aws-json-protocol",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:aws-query-protocol",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:aws-xml-protocol",
@@ -5804,17 +5814,17 @@
           {
             "name": "software.amazon.awssdk:bedrockruntime",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:checksums",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:checksums-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:crt-core",
@@ -5824,62 +5834,62 @@
           {
             "name": "software.amazon.awssdk:dynamodb",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:dynamodb-enhanced",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:endpoints-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:http-auth",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:http-auth-aws",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:http-auth-aws-eventstream",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:http-auth-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:http-client-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:identity-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:json-utils",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:kms",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:metrics-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:netty-nio-client",
@@ -5889,27 +5899,27 @@
           {
             "name": "software.amazon.awssdk:profiles",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:protocol-core",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:regions",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:retries",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:retries-spi",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:s3",
@@ -5919,37 +5929,42 @@
           {
             "name": "software.amazon.awssdk:scheduler",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:sdk-core",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:sqs",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:sts",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:third-party-jackson-core",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:url-connection-client",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.awssdk:utils",
             "purl": "",
-            "version": "2.32.29"
+            "version": "2.54.2"
+          },
+          {
+            "name": "software.amazon.awssdk:utils-lite",
+            "purl": "",
+            "version": "2.54.2"
           },
           {
             "name": "software.amazon.cryptography:aws-cryptographic-material-providers",
@@ -5994,27 +6009,27 @@
           {
             "name": "tools.jackson.core:jackson-core",
             "purl": "",
-            "version": "3.2.1"
+            "version": "3.2.4"
           },
           {
             "name": "tools.jackson.core:jackson-databind",
             "purl": "",
-            "version": "3.2.1"
+            "version": "3.2.4"
           },
           {
             "name": "tools.jackson.dataformat:jackson-dataformat-cbor",
             "purl": "",
-            "version": "3.2.1"
+            "version": "3.2.4"
           },
           {
             "name": "tools.jackson.dataformat:jackson-dataformat-smile",
             "purl": "",
-            "version": "3.2.1"
+            "version": "3.2.4"
           },
           {
             "name": "tools.jackson.dataformat:jackson-dataformat-yaml",
             "purl": "",
-            "version": "3.2.1"
+            "version": "3.2.4"
           },
           {
             "name": "tw.edu.ntu.csie:libsvm",
@@ -6028,7 +6043,7 @@
           {
             "name": "packaging",
             "purl": "",
-            "version": "26.3"
+            "version": "26.4"
           }
         ],
         "ruby": [],
@@ -6039,13 +6054,13 @@
         "dotnet": 0,
         "freebsd": 94,
         "go": 0,
-        "java": 463,
+        "java": 466,
         "node": 0,
         "php": 0,
         "python": 1,
         "ruby": 0,
         "rust": 0,
-        "total": 558
+        "total": 561
       }
     }
   }
