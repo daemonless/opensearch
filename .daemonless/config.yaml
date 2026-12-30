@@ -16,7 +16,7 @@ build:
       aliases: ["latest"]
       default: true
       args:
-        BASE_VERSION: "15.1-latest"
+        BASE_VERSION: "15-latest"
       tag_desc: "Installed from the FreeBSD latest package repository."
 
 cit:
